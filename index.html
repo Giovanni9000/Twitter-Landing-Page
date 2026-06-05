@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo"><i class="fab fa-twitter"></i></div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active"><i class="fas fa-home"></i> Home</a>
+        <a href="#" class="nav-item"><i class="fas fa-hashtag"></i> Explore</a>
+        <a href="#" class="nav-item"><i class="fas fa-bell"></i> Notifications</a>
+        <a href="#" class="nav-item"><i class="fas fa-envelope"></i> Messages</a>
+        <a href="#" class="nav-item"><i class="fas fa-bookmark"></i> Bookmarks</a>
+        <a href="#" class="nav-item"><i class="fas fa-list"></i> Lists</a>
+        <a href="#" class="nav-item"><i class="fas fa-user"></i> Profile</a>
+      </nav>
+      <button class="tweet-btn" id="openTweetModalBtn">Tweet</button>
+      <div class="user-info"><i class="fas fa-user-circle"></i> <span>@giovanni</span></div>
+    </aside>
+
+    <!-- Main Feed -->
+    <main class="feed">
+      <div class="feed-header">
+        <h2>Home</h2>
+        <button id="darkModeToggle" class="dark-mode-btn"><i class="fas fa-moon"></i> Dark</button>
+      </div>
+      <div class="tweet-box">
+        <img src="https://i.pravatar.cc/150?img=3" alt="avatar" class="avatar">
+        <div class="tweet-input-area">
+          <textarea id="tweetText" placeholder="What's happening?" rows="2"></textarea>
+          <div class="tweet-actions">
+            <button id="postTweetBtn" class="post-btn">Tweet</button>
+          </div>
+        </div>
+      </div>
+      <div id="tweetsFeed" class="tweets-feed"></div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="search-box"><i class="fas fa-search"></i><input type="text" placeholder="Search Twitter"></div>
+      <div class="trending">
+        <h3>Trending for you</h3>
+        <div class="trending-item"><span>Trending in Tech</span><h4>#ReactJS</h4><span>2,345 Tweets</span></div>
+        <div class="trending-item"><span>Entertainment</span><h4>#Oscars2025</h4><span>12.5k Tweets</span></div>
+        <div class="trending-item"><span>Business & Finance</span><h4>#Bitcoin</h4><span>8,231 Tweets</span></div>
+      </div>
+      <button id="openLoginModalBtn" class="login-trigger-btn"><i class="fas fa-sign-in-alt"></i> Login / Signup</button>
+    </aside>
+  </div>
+
+  <!-- Tweet Modal -->
+  <div id="tweetModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeTweetModal">&times;</span>
+      <h3>Create new Tweet</h3>
+      <textarea id="modalTweetText" placeholder="What's happening?" rows="3"></textarea>
+      <button id="modalPostTweetBtn" class="post-btn">Tweet</button>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeLoginModal">&times;</span>
+      <h3>Login to Twitter</h3>
+      <input type="text" placeholder="Username or email" class="modal-input">
+      <input type="password" placeholder="Password" class="modal-input">
+      <button class="login-modal-btn">Log in</button>
+      <p>Don't have an account? <a href="#">Sign up</a></p>
+      <hr>
+      <button id="demoLoginBtn" class="demo-login-btn">Continue as Demo User</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
